@@ -12,7 +12,7 @@ import javax.swing.SwingUtilities;
  * Press ▶ on {@code main} to open the window. Right now every component is
  * crammed into a single row. Rearrange the components in {@link #buildForm()} —
  * using nested panels and layout managers (see 4.2) — so the window matches the
- * target screenshot in the notes: the two labelled text fields stacked
+ * target screenshot in the notes: the two labeled text fields stacked
  * vertically, with the "Submit" and "Cancel" buttons centred in a row beneath
  * them.
  *
@@ -32,13 +32,26 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
+    JPanel panel = new JPanel(new java.awt.BorderLayout());
+
+    JPanel firstNamePanel = new JPanel(new FlowLayout());
+    firstNamePanel.add(new JLabel("First name:"));
+    firstNamePanel.add(new JTextField(12));
+
+    JPanel lastNamePanel = new JPanel(new FlowLayout());
+    lastNamePanel.add(new JLabel("Last name:"));
+    lastNamePanel.add(new JTextField(12));
+
+    JPanel fieldsPanel = new JPanel(new java.awt.GridLayout(2, 1));
+    fieldsPanel.add(firstNamePanel);
+    fieldsPanel.add(lastNamePanel);
+
+    JPanel buttonsPanel = new JPanel(new FlowLayout());
+    buttonsPanel.add(new JButton("Submit"));
+    buttonsPanel.add(new JButton("Cancel"));
+
+    panel.add(fieldsPanel, java.awt.BorderLayout.CENTER);
+    panel.add(buttonsPanel, java.awt.BorderLayout.SOUTH);
     return panel;
   }
 
