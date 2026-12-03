@@ -16,8 +16,8 @@ public class Rectangle {
      * @param factor
      */
     public void scale(double factor) {
-      width *= factor;
-      height *= factor;
+        width *= factor;
+        height *= factor;
     }
 
     public boolean isLargerThan(Rectangle other){
